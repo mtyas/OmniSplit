@@ -85,7 +85,8 @@ Separates percussive attack onsets from sustain body energy using dual fast/slow
 - **Release (ms)**: Sustain tracking recovery time ($10.0 \dots 600.0\text{ ms}$).
 - **Sensitivity**: Transient threshold sensitivity ($0.1 \dots 3.0\text{x}$).
 - **Threshold (dB)**: Minimum energy required for attack isolation ($-60.0 \dots 0.0\text{ dB}$).
-- **Lookahead**: Sample lookahead buffer ($0 \dots 128\text{ samples}$) ensuring zero attack transient clipping.
+- **Lookahead**: Lets the splitter react before a hit arrives ($0 \dots 10\text{ ms}$). Your DAW compensates for the delay.
+- **Attack Stream / Body Stream**: Level, pan, solo and mute for each stream.
 - **Outputs**: `Attack`, `Body`.
 
 ### 3.2 3-Band Zero-Delay Feedback (ZDF) Filterbank
@@ -225,7 +226,7 @@ The **Audio Routing Diagram** provides a visual modular cable matrix:
 
 ### 6.4 4 Global Macros & 2 Loopable XY Pads
 - **Macros 1..4**: Global macro dials assignable to multiple parameters.
-- **XY Pads 1 & 2**: Bipolar 2D vector pads with integrated physics orbit loopers.
+- **XY Pads 1 & 2**: Bipolar 2D vector pads that can loop a movement. Press **REC**, then draw on the pad (up to 15 seconds). When you let go, the movement loops. It is saved with projects and presets, and keeps running with the window closed. **Speed** can be modulated from the matrix.
 
 ### 6.5 8-Slot Live Modulation Matrix
 - Route any of **22 modulation sources** to **75 plugin destinations** with bipolar depth ($\pm 100\%$) and live activity meters.
@@ -239,6 +240,16 @@ OmniSplit features **4 independent stereo output buses**:
 - **Bus 2 (Aux 3+4)**: Secondary stem / external sidechain send.
 - **Bus 3 (Aux 5+6)**: Multi-channel stem 2.
 - **Bus 4 (Aux 7+8)**: Multi-channel stem 3 / FX return.
+
+**Output routing** (menu at the top right):
+- **Stereo Mix (2 Ch)**: Every bus on the main output.
+- **Split Direct (4 Ch)**: The Attack stream on Bus 1 and the Body stream on Bus 2, without effects.
+- **Auto (DAW Bus)**: Each bus on its own output if your DAW has it switched on, otherwise all on the main output. This is the default, and older projects open with it.
+
+**Compare controls** (top centre):
+- **Listen**: Plays one split on its own, before the effects.
+- **Match**: Keeps the processed sound as loud as the input, so you can compare fairly. The gain applied is shown beside it.
+- **Diff**: Plays only what OmniSplit adds or takes away. Silence means nothing changed.
 
 ---
 
