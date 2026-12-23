@@ -160,3 +160,6 @@ target_link_libraries(OmniSplitTests PRIVATE
     juce::juce_dsp
 )
 target_include_directories(OmniSplitTests PRIVATE Source)
+
+# These tests check with assert(), which a Release build would otherwise compile out
+target_compile_options(OmniSplitTests PRIVATE $<IF:$<CXX_COMPILER_ID:MSVC>,/UNDEBUG,-UNDEBUG>)
