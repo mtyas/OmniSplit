@@ -88,6 +88,18 @@ jobs:
           Copy-Item MANUAL.md artifacts/OmniSplit/
           Compress-Archive -Path artifacts/OmniSplit/* -DestinationPath "${{ matrix.artifact_name }}.zip"
 
+      - name: Sign for local use (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          # Ad-hoc signature over each whole bundle (free, not notarised). Without it the bundles leave the
+          # build unsigned or with a broken signature, which macOS reports as "damaged"
+          find build -path '*_artefacts*' \( -name '*.vst3' -o -name '*.clap' -o -name '*.component' -o -name '*.app' \) -prune -print0 |
+            while IFS= read -r -d '' b; do
+              codesign --force --deep --sign - "$b"
+              codesign --verify --strict "$b"
+            done
+
       - name: Package Artifacts (macOS)
         if: runner.os == 'macOS'
         run: |
