@@ -148,16 +148,10 @@ clap_juce_extensions_plugin(TARGET OmniSplit
 )
 
 # OmniSplit Unit Tests
-add_executable(OmniSplitTests Tests/OmniSplitTests.cpp
-    Source/Parameters/ParameterIDs.cpp
-    Source/Presets/PresetManager.cpp
-)
+add_executable(OmniSplitTests Tests/OmniSplitTests.cpp)
 target_link_libraries(OmniSplitTests PRIVATE
-    juce::juce_audio_basics
-    juce::juce_audio_processors
-    juce::juce_gui_basics
+    OmniSplit
     juce::juce_core
-    juce::juce_dsp
 )
 target_include_directories(OmniSplitTests PRIVATE Source)
 

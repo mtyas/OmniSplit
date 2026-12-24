@@ -87,6 +87,7 @@ Separates percussive attack onsets from sustain body energy using dual fast/slow
 - **Threshold (dB)**: Minimum energy required for attack isolation ($-60.0 \dots 0.0\text{ dB}$).
 - **Lookahead**: Lets the splitter react before a hit arrives ($0 \dots 10\text{ ms}$). Your DAW compensates for the delay.
 - **Attack Stream / Body Stream**: Level, pan, solo and mute for each stream.
+- **Sidechain**: The splitter follows the plugin's sidechain input instead of the sound itself, so a kick on another track can decide what counts as attack in a pad. Send the track to OmniSplit's sidechain input in your DAW. The Dynamic Amplitude Splitter follows it too. Without a signal connected it has no effect.
 - **Outputs**: `Attack`, `Body`.
 
 ### 3.2 3-Band Zero-Delay Feedback (ZDF) Filterbank
@@ -159,6 +160,7 @@ Each of the 8 effect slots can select its input feed independently from 25 avail
    - `Bandpass & Notch`: Dual resonant peak/notch filter.
 
 3. **Distortions & Saturation**:
+   *With **HQ** on (top right), these run at four times the sample rate. That removes most of the harsh, out-of-tune overtones that heavy distortion adds to high notes, at the cost of more CPU. The oversampling shifts the sound by a few samples at most, so mixing the same signal in unprocessed can change its highest frequencies slightly. Older projects open with HQ off and sound as before.*
    - `Hard Clip`: Brickwall digital clipper for crisp, aggressive transients.
    - `Tube Saturation`: Asymmetric 12AX7 triode model with warm even-order harmonics.
    - `Wavefolder`: Multi-stage West Coast analog wavefolder.

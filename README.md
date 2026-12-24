@@ -119,7 +119,7 @@ OmniSplit is the ultimate downstream surgical processor for the **MTYAS Audio Su
 
 - **Dynamics**: VCA Compressor, Opto Compressor, FET Compressor, Noise Gate.
 - **Equalizers & Filters**: 4-Band Parametric EQ, 8-Band Graphic EQ, Tilt EQ, Dual HP/LP ZDF Filter, Bandpass & Notch Filter.
-- **Distortion & Saturation**: Hard Clipper, Tube Saturation, Wavefolder, Germanium Fuzz, Octave Fuzz, Overdrive, Analog Tape Saturation.
+- **Distortion & Saturation**: Hard Clipper, Tube Saturation, Wavefolder, Germanium Fuzz, Octave Fuzz, Overdrive, Analog Tape Saturation, with a 4× oversampled HQ mode. The Transient and Dynamic splitters can follow a sidechain input.
 - **Glitch & Granular**: Bitcrusher, Stutter Repeater, Tape Stop Glitch, Reverse Slice, Granular Jitter.
 - **Pitch & Modulation**: Pitch Shifter ($\pm 24\text{ st}$), Frequency Shifter, Multi-Voice Stereo Chorus, Flanger, 8-Stage Phaser, Tremolo / Auto-Pan.
 - **Delays & Echo**: Stereo Delay, Ping-Pong Delay, Analog Tape Echo.
