@@ -85,7 +85,9 @@ Separates percussive attack onsets from sustain body energy using dual fast/slow
 - **Release (ms)**: Sustain tracking recovery time ($10.0 \dots 600.0\text{ ms}$).
 - **Sensitivity**: Transient threshold sensitivity ($0.1 \dots 3.0\text{x}$).
 - **Threshold (dB)**: Minimum energy required for attack isolation ($-60.0 \dots 0.0\text{ dB}$).
-- **Lookahead**: Sample lookahead buffer ($0 \dots 128\text{ samples}$) ensuring zero attack transient clipping.
+- **Lookahead**: Lets the splitter react before a hit arrives ($0 \dots 10\text{ ms}$). Your DAW compensates for the delay.
+- **Attack Stream / Body Stream**: Level, pan, solo and mute for each stream.
+- **Sidechain**: The splitter follows the plugin's sidechain input instead of the sound itself, so a kick on another track can decide what counts as attack in a pad. Send the track to OmniSplit's sidechain input in your DAW. The Dynamic Amplitude Splitter follows it too. Without a signal connected it has no effect.
 - **Outputs**: `Attack`, `Body`.
 
 ### 3.2 3-Band Zero-Delay Feedback (ZDF) Filterbank
@@ -158,6 +160,7 @@ Each of the 8 effect slots can select its input feed independently from 25 avail
    - `Bandpass & Notch`: Dual resonant peak/notch filter.
 
 3. **Distortions & Saturation**:
+   *With **HQ** on (top right), these run at four times the sample rate. That removes most of the harsh, out-of-tune overtones that heavy distortion adds to high notes, at the cost of more CPU. The oversampling shifts the sound by a few samples at most, so mixing the same signal in unprocessed can change its highest frequencies slightly. Older projects open with HQ off and sound as before.*
    - `Hard Clip`: Brickwall digital clipper for crisp, aggressive transients.
    - `Tube Saturation`: Asymmetric 12AX7 triode model with warm even-order harmonics.
    - `Wavefolder`: Multi-stage West Coast analog wavefolder.
@@ -225,7 +228,7 @@ The **Audio Routing Diagram** provides a visual modular cable matrix:
 
 ### 6.4 4 Global Macros & 2 Loopable XY Pads
 - **Macros 1..4**: Global macro dials assignable to multiple parameters.
-- **XY Pads 1 & 2**: Bipolar 2D vector pads with integrated physics orbit loopers.
+- **XY Pads 1 & 2**: Bipolar 2D vector pads that can loop a movement. Press **REC**, then draw on the pad (up to 15 seconds). When you let go, the movement loops. It is saved with projects and presets, and keeps running with the window closed. **Speed** can be modulated from the matrix.
 
 ### 6.5 8-Slot Live Modulation Matrix
 - Route any of **22 modulation sources** to **75 plugin destinations** with bipolar depth ($\pm 100\%$) and live activity meters.
@@ -240,13 +243,25 @@ OmniSplit features **4 independent stereo output buses**:
 - **Bus 3 (Aux 5+6)**: Multi-channel stem 2.
 - **Bus 4 (Aux 7+8)**: Multi-channel stem 3 / FX return.
 
+**Output routing** (menu at the top right):
+- **Stereo Mix (2 Ch)**: Every bus on the main output.
+- **Split Direct (4 Ch)**: The Attack stream on Bus 1 and the Body stream on Bus 2, without effects.
+- **Auto (DAW Bus)**: Each bus on its own output if your DAW has it switched on, otherwise all on the main output. This is the default, and older projects open with it.
+
+**Compare controls** (top centre):
+- **Listen**: Plays one split on its own, before the effects.
+- **Match**: Keeps the processed sound as loud as the input, so you can compare fairly. The gain applied is shown beside it.
+- **Diff**: Plays only what OmniSplit adds or takes away. Silence means nothing changed.
+
 ---
 
 ## 8. Preset Management & Undo / Redo
 
 - **8 Curated Factory Presets**: Showcasing transient distortion, harmonic shimmering, M/S widening, spectral vocal splitting, and dynamic glitching.
+- **Search and Favourites**: Click the preset name to open the list. Type to search in the names; click a star to mark a favourite, and **Favourites** to see only those. A click or the up and down keys load a preset while the list stays open, so you can try one after the other. Return, a double-click, Escape or a click outside close it.
 - **User Presets**: Save and load custom `.xml` presets to `%USERPROFILE%/Documents/mtyas/OmniSplit/Presets`.
 - **Full Undo / Redo**: Multi-level state history tracking all parameter changes.
+- **A B**: Keeps two versions of the sound to compare: click to switch, right-click to copy the one you hear to the other. B starts as a copy of A. Undo starts afresh after a switch, and only the version you hear is saved with the project.
 
 ---
 

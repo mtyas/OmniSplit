@@ -25,7 +25,7 @@
 2. **3-Band ZDF Filterbank**: Isolate Low, Mid, and High frequency bands with Zero-Delay Feedback state variable filters.
 3. **Mid / Side Stereo**: Decouple centered in-phase mono power from wide out-of-phase stereo ambience.
 4. **Dynamic Amplitude**: Split loud transient peaks from subtle background tails, room ambience, and ghost notes.
-5. **Spectral Harmonicity**: Isolate steady tonal harmonic content from stochastic noise and breath textures.
+5. **Spectral Harmonicity**: Isolate steady tonal harmonic content from stochastic noise and breath textures. The **HQ** switch splits every frequency on its own, which is far cleaner but adds about 75 ms of latency (your DAW compensates for it on playback).
 6. **Phase / Spatial Correlation**: Separate phase-coherent mono signals from diffuse, decorrelated stereo fields.
 
 Route each decomposed stream through an **8-slot modular effects rack** featuring **35 studio-grade DSP algorithms**—including analog tape saturators, Chebyshev wavefolders, granular reverse glitchers, FET compressors, and Dattorro shimmer reverbs. Patch and cable connections visually using an interactive DAG audio routing matrix, and modulate parameters with synchronized LFOs, envelope followers, and Turing machines.
@@ -119,7 +119,7 @@ OmniSplit is the ultimate downstream surgical processor for the **MTYAS Audio Su
 
 - **Dynamics**: VCA Compressor, Opto Compressor, FET Compressor, Noise Gate.
 - **Equalizers & Filters**: 4-Band Parametric EQ, 8-Band Graphic EQ, Tilt EQ, Dual HP/LP ZDF Filter, Bandpass & Notch Filter.
-- **Distortion & Saturation**: Hard Clipper, Tube Saturation, Wavefolder, Germanium Fuzz, Octave Fuzz, Overdrive, Analog Tape Saturation.
+- **Distortion & Saturation**: Hard Clipper, Tube Saturation, Wavefolder, Germanium Fuzz, Octave Fuzz, Overdrive, Analog Tape Saturation, with a 4× oversampled HQ mode. The Transient and Dynamic splitters can follow a sidechain input.
 - **Glitch & Granular**: Bitcrusher, Stutter Repeater, Tape Stop Glitch, Reverse Slice, Granular Jitter.
 - **Pitch & Modulation**: Pitch Shifter ($\pm 24\text{ st}$), Frequency Shifter, Multi-Voice Stereo Chorus, Flanger, 8-Stage Phaser, Tremolo / Auto-Pan.
 - **Delays & Echo**: Stereo Delay, Ping-Pong Delay, Analog Tape Echo.

@@ -21,7 +21,7 @@ jobs:
             artifact_name: OmniSplit-Windows-x64
             test_binary: build/Release/OmniSplitTests.exe
           - name: macOS (Universal arm64/x86_64)
-            os: macos-14
+            os: macos-15
             artifact_name: OmniSplit-macOS-Universal
             cmake_flags: -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64"
             test_binary: ./build/OmniSplitTests
@@ -63,12 +63,14 @@ jobs:
           cmake -B build -DCMAKE_BUILD_TYPE=Release ${{ matrix.cmake_flags }}
 
       - name: Compile Plugins & Test Suite
+        shell: bash
         run: |
-          cmake --build build --config Release --target OmniSplit_All OmniSplit_CLAP OmniSplitTests --parallel
+          .github/scripts/run.sh cmake --build build --config Release --target OmniSplit_All OmniSplit_CLAP OmniSplitTests --parallel 4
 
       - name: Run Automated Test Suite
+        shell: bash
         run: |
-          ${{ matrix.test_binary }}
+          .github/scripts/run.sh ${{ matrix.test_binary }}
 
       - name: Package Artifacts (Windows)
         if: runner.os == 'Windows'
@@ -87,6 +89,22 @@ jobs:
           Copy-Item README.md artifacts/OmniSplit/
           Copy-Item MANUAL.md artifacts/OmniSplit/
           Compress-Archive -Path artifacts/OmniSplit/* -DestinationPath "${{ matrix.artifact_name }}.zip"
+
+      - name: Sign for local use (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          # Ad-hoc signature over each whole bundle (free, not notarised). Without it the bundles leave the
+          # build unsigned or with a broken signature, which macOS reports as "damaged"
+          find build -path '*_artefacts*' \( -name '*.vst3' -o -name '*.clap' -o -name '*.component' -o -name '*.app' \) -prune -print0 |
+            while IFS= read -r -d '' b; do
+              codesign --force --deep --sign - "$b"
+              codesign --verify --strict "$b"
+            done
+
+      - name: Validate plugins (pluginval, clap-validator)
+        shell: bash
+        run: .github/scripts/validate-plugins.sh build
 
       - name: Package Artifacts (macOS)
         if: runner.os == 'macOS'
