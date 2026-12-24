@@ -260,6 +260,7 @@ OmniSplit features **4 independent stereo output buses**:
 - **8 Curated Factory Presets**: Showcasing transient distortion, harmonic shimmering, M/S widening, spectral vocal splitting, and dynamic glitching.
 - **User Presets**: Save and load custom `.xml` presets to `%USERPROFILE%/Documents/mtyas/OmniSplit/Presets`.
 - **Full Undo / Redo**: Multi-level state history tracking all parameter changes.
+- **A B**: Keeps two versions of the sound to compare: click to switch, right-click to copy the one you hear to the other. B starts as a copy of A. Undo starts afresh after a switch, and only the version you hear is saved with the project.
 
 ---
 
