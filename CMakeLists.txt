@@ -89,27 +89,27 @@ target_sources(OmniSplit PRIVATE
     Source/Presets/PresetManager.h
     Source/Presets/PresetManager.cpp
     Source/UI/TransientLookAndFeel.h
+    Source/UI/OmniTools.h
+    Source/UI/OmniKnob.h
+    Source/UI/OmniGraph.h
+    Source/UI/SplitGraphs.h
+    Source/UI/SplitPage.h
+    Source/UI/ModGraphs.h
+    Source/UI/ModSourceStrip.h
+    Source/UI/EffectValues.h
+    Source/UI/EffectGraph.h
+    Source/DSP/DisplayFeed.h
     Source/UI/TransientLookAndFeel.cpp
-    Source/UI/RealtimeVisualizer.h
-    Source/UI/RealtimeVisualizer.cpp
     Source/UI/FilterBankPanelComponent.h
-    Source/UI/FilterBankPanelComponent.cpp
     Source/UI/TransientSplitPanelComponent.h
-    Source/UI/TransientSplitPanelComponent.cpp
     Source/UI/AdvancedPreProcessorsComponent.h
     Source/UI/AudioRoutingDiagramComponent.h
     Source/UI/AudioRoutingDiagramComponent.cpp
     Source/UI/PreProcessorsCombinedComponent.h
     Source/UI/EffectSlotComponent.h
     Source/UI/EffectSlotComponent.cpp
-    Source/UI/ChainRackComponent.h
-    Source/UI/ChainRackComponent.cpp
-    Source/UI/SplitControlsComponent.h
-    Source/UI/SplitControlsComponent.cpp
     Source/UI/ModulatorsPanelComponent.h
-    Source/UI/ModulatorsPanelComponent.cpp
     Source/UI/ModMatrixComponent.h
-    Source/UI/ModMatrixComponent.cpp
     Source/UI/XYPadComponent.h
     Source/UI/XYPadComponent.cpp
     Source/UI/TransientSplitEditor.h
