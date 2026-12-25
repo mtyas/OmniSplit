@@ -2,9 +2,9 @@
 ### Developed by **mtyas** | VST3 • CLAP • AU • Standalone (Windows / macOS / Linux)
 
 [![Latest Release](https://img.shields.io/github/v/release/mtyas/OmniSplit?color=brightgreen&label=Download%20Release%20v1.0.0)](https://github.com/mtyas/OmniSplit/releases/latest)
-[![Presets](https://img.shields.io/badge/Algorithms-35%20Studio%20FX-purple.svg)](MANUAL.md#effects-catalog)
+[![Presets](https://img.shields.io/badge/Algorithms-35%20Studio%20FX-purple.svg)](MANUAL.md#42-effect-categories--algorithms)
 [![Format](https://img.shields.io/badge/Formats-VST3_%7C_CLAP_%7C_AU_%7C_Standalone-green.svg)](https://github.com/free-audio/clap)
-[![Tests](https://img.shields.io/badge/Tests-18%2F18%20Passing-brightgreen.svg)]()
+[![Tests](https://img.shields.io/badge/Tests-Passing-brightgreen.svg)]()
 [![Support on Ko-fi](https://img.shields.io/badge/Ko--fi-Support%20My%20Work-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/mtyas)
 
 ---
@@ -12,8 +12,8 @@
 > ### ⚡ Quick Action & Links
 > - [📥 **Download Latest Binaries (Windows / macOS / Linux)**](https://github.com/mtyas/OmniSplit/releases/latest)
 > - [📖 **Read Full User Manual (`MANUAL.md`)**](MANUAL.md)
-> - [🎛️ **Studio Ecosystem Routing (Pairs Well With)**](#-pairs-well-with-studio-ecosystem-synergy)
-> - [✂️ **6 Multi-Domain Pre-Processor Splitters**](#-6-multi-domain-real-time-decomposition-splitters)
+> - [🎛️ **Studio Ecosystem Routing (Pairs Well With)**](#️-pairs-well-with-studio-ecosystem-synergy)
+> - [✂️ **6 Multi-Domain Pre-Processor Splitters**](#️-6-multi-domain-real-time-decomposition-splitters)
 
 ---
 
@@ -28,7 +28,7 @@
 5. **Spectral Harmonicity**: Isolate steady tonal harmonic content from stochastic noise and breath textures. The **HQ** switch splits every frequency on its own, which is far cleaner but adds about 75 ms of latency (your DAW compensates for it on playback).
 6. **Phase / Spatial Correlation**: Separate phase-coherent mono signals from diffuse, decorrelated stereo fields.
 
-Route each decomposed stream through an **8-slot modular effects rack** featuring **35 studio-grade DSP algorithms**—including analog tape saturators, Chebyshev wavefolders, granular reverse glitchers, FET compressors, and Dattorro shimmer reverbs. Patch and cable connections visually using an interactive DAG audio routing matrix, and modulate parameters with synchronized LFOs, envelope followers, and Turing machines.
+Route each decomposed stream through an **8-slot modular effects rack** featuring **35 studio-grade DSP algorithms**—including analog tape saturators, Chebyshev wavefolders, granular reverse glitchers, FET compressors, and Dattorro shimmer reverbs. Patch the connections by pulling cables from left to right, and modulate the knobs by dragging an LFO, envelope follower, Turing machine, macro or XY pad onto them.
 
 ---
 
@@ -38,22 +38,32 @@ Route each decomposed stream through an **8-slot modular effects rack** featurin
   <img src="docs/images/omnisplit_full.png" alt="OmniSplit Multi-Domain Interface" width="100%">
 </p>
 
-### 🔍 Detailed Interface Breakdown
+*Page 1, the Transient split: the last three seconds of sound taken apart into Attack and Body. The ring on Release and the dots beside the knobs show that an LFO and a follower are moving them.*
 
-| 6 Real-Time Pre-Processor Splitters | 8-Slot Modular Effects Rack |
+### 🖱️ How the window works
+
+- **Five numbered pages**: `1 Split`, `2 Effects`, `3 Routing`, `4 Modulators` and `5 Mod matrix`, in the order the sound takes. Presets, Listen, the level meters and the output controls stay at the top of every page.
+- **Edit in the pictures**: drag the threshold line, the filter dots, the compressor curve, the reverb tail or the LFO wave. The knobs follow, and the picture shows what you will hear.
+- **Modulate by dragging**: pull a source from the strip at the bottom onto any knob that can be modulated. A ring and a dot on the knob show the movement.
+- **Every knob**: hold Shift for fine steps, double-click to reset, click the value to type one ("2k", "-6 dB", "1/8"), right-click for the rest.
+- **Any size**: drag the corner. The window remembers its size.
+
+### 🔍 The pages
+
+| 1 Split: six ways to take a sound apart | 2 Effects: eight slots |
 | :---: | :---: |
 | ![Pre-Processor Splitters](docs/images/omnisplit_preprocess_splitters.png) | ![8-Slot Effects Rack](docs/images/omnisplit_fx_rack.png) |
-| *Simultaneous extraction across Transient/Sustain, 3-Band ZDF, Mid/Side, Dynamic, Spectral, and Phase domains.* | *8 reorderable effect slots selectable across 35 DSP algorithms with independent input source selection and level staging.* |
+| *The 3-band filter over the live spectrum. Drag the dots; the wheel over a dot sets its Q. The small meters on the tabs show what comes out of every splitter.* | *Each slot picks one of 35 effects, where its sound comes from and where it goes, and draws what the effect does.* |
 
-| Interactive Visual DAG Cable Routing | Advanced Modulation Suite (LFOs, Turing, XY) |
+| 3 Routing: pull the cables | 4 Modulators: LFOs, followers, Turing machines, macros and pads |
 | :---: | :---: |
 | ![Audio Routing Diagram](docs/images/omnisplit_routing_diagram.png) | ![Modulators Panel](docs/images/omnisplit_modulators.png) |
-| *Visual patch cords and DAG connection graph displaying multi-stream routing and inter-slot feedback/feedforward paths.* | *3 tempo-synced LFOs, 3 multi-source envelope followers, 2 Turing shift registers, and 2 loopable XY expression pads.* |
+| *The same slots as a patch bay: splits on the left, buses on the right. Moving dots on a cable mean sound. Connections that would make a loop are refused.* | *3 LFOs, 3 envelope followers, 2 Turing machines, 4 macros and 2 pads that record and loop a movement.* |
 
-| 8-Slot Live Modulation Matrix | Full Sound Design Workspace |
-| :---: | :---: |
-| ![Live Modulation Matrix](docs/images/omnisplit_mod_matrix.png) | ![Full Interface](docs/images/omnisplit_screenshot.png) |
-| *Comprehensive drag-and-drop modulation matrix connecting any internal modulator to DSP parameters with bipolar depth.* | *Complete multi-bus output routing (Main 1+2, Aux 3+4, Aux 5+6, Aux 7+8) for surround and stem mixing.* |
+| 5 Mod matrix: every connection in one list |
+| :---: |
+| ![Modulation matrix](docs/images/omnisplit_mod_matrix.png) |
+| *What you dragged onto a knob appears here with its amount, up or down, and its movement right now.* |
 
 ---
 
@@ -62,7 +72,7 @@ Route each decomposed stream through an **8-slot modular effects rack** featurin
 > [!IMPORTANT]
 > ### ✂️ 6 Multi-Domain Real-Time Decomposition Splitters
 > Conventional audio plugins only offer simple multiband crossovers. OmniSplit operates across 6 distinct physical and mathematical dimensions:
-> - **Energy-Ratio Transient Splitter**: Isolates the attack click from sustain body with mathematical unity reconstruction.
+> - **Energy-Ratio Transient Splitter**: Isolates the attack click from sustain body; together they add up to the original again.
 > - **3-Band Zero-Delay Feedback (ZDF) Filterbank**: 3 fully parametric SVF channels (LP, HP, BP, Peak, Notch, Shelf) with zero delay.
 > - **Mid/Side Linear Matrix**: Decouples mono fundamentals from stereo spatial width.
 > - **Dynamic Ballistics Splitter**: Splits audio into High (Loud/Forte) vs Low (Quiet/Floor) with smooth soft-knee curves.
@@ -71,7 +81,7 @@ Route each decomposed stream through an **8-slot modular effects rack** featurin
 
 > [!TIP]
 > ### 🔌 Interactive Visual Cable Patching & 25-Source Input Matrix
-> Every slot in the 8-effect rack can independently listen to any of the 16 pre-processor split streams or feed from other effect slots. The **Interactive Audio Routing Diagram** lets you drag visual patch cables to build complex series, parallel, and feedback routing networks with zero latency penalty.
+> Every slot in the 8-effect rack can independently listen to any of the 16 pre-processor split streams or feed from other effect slots. The **Interactive Audio Routing Diagram** lets you drag visual patch cables to build series and parallel chains without added latency. Connections that would feed a slot back into itself are refused, so a patch can never run away.
 
 ---
 
@@ -143,7 +153,7 @@ Pre-compiled production releases for Windows, macOS, and Linux are available fro
 
 - **C++20 & JUCE 8 Framework**: Fully vector-optimized DSP pipeline.
 - **Zero-Allocation Audio Thread**: 100% lock-free processing with zero dynamic allocations during playback.
-- **Bit-Exact Complementary Reconstruction**: All 6 decomposition splitters sum back to the original source with mathematical unity.
+- **Nothing Gets Lost**: At their default levels, the two halves of the Transient, Dynamic, Harmonic and Phase & Spatial splits add up to the sound that came in, and so do Mid and Side. The three filters are free and may overlap.
 
 ### Building from Source
 
