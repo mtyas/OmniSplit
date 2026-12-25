@@ -1,7 +1,7 @@
 # 🎛️ OmniSplit: Multi-Domain Modular Audio Processing & Spectral Splitting Suite
 ### Developed by **mtyas** | VST3 • CLAP • AU • Standalone (Windows / macOS / Linux)
 
-[![Latest Release](https://img.shields.io/github/v/release/mtyas/OmniSplit?color=brightgreen&label=Download%20Release%20v1.0.0)](https://github.com/mtyas/OmniSplit/releases/latest)
+[![Latest Release](https://img.shields.io/github/v/release/mtyas/OmniSplit?color=brightgreen&label=Download%20Release)](https://github.com/mtyas/OmniSplit/releases/latest)
 [![Presets](https://img.shields.io/badge/Algorithms-35%20Studio%20FX-purple.svg)](MANUAL.md#42-effect-categories--algorithms)
 [![Format](https://img.shields.io/badge/Formats-VST3_%7C_CLAP_%7C_AU_%7C_Standalone-green.svg)](https://github.com/free-audio/clap)
 [![Tests](https://img.shields.io/badge/Tests-Passing-brightgreen.svg)]()
@@ -143,9 +143,9 @@ Pre-compiled production releases for Windows, macOS, and Linux are available fro
 
 | OS / Platform | Download Package | Included Formats | Architecture |
 | :--- | :--- | :--- | :--- |
-| **Windows** | [📥 **OmniSplit-v1.0.0-Windows.zip**](https://github.com/mtyas/OmniSplit/releases/download/v1.0.0/OmniSplit-v1.0.0-Windows.zip) | VST3, CLAP, Standalone (`OmniSplit.exe`) | x86_64 |
-| **macOS** | [📥 **OmniSplit-v1.0.0-macOS-Universal.zip**](https://github.com/mtyas/OmniSplit/releases/download/v1.0.0/OmniSplit-v1.0.0-macOS-Universal.zip) | VST3, CLAP, AudioUnit (`.component`), Standalone (`OmniSplit.app`) | Universal (Apple Silicon & Intel) |
-| **Linux** | [📥 **OmniSplit-v1.0.0-Linux-x64.zip**](https://github.com/mtyas/OmniSplit/releases/download/v1.0.0/OmniSplit-v1.0.0-Linux-x64.zip) | VST3, CLAP, Standalone | x86_64 |
+| **Windows** | [📥 **OmniSplit-Windows-x64.zip**](https://github.com/mtyas/OmniSplit/releases/latest/download/OmniSplit-Windows-x64.zip) | VST3, CLAP, Standalone (`OmniSplit.exe`) | x86_64 |
+| **macOS** | [📥 **OmniSplit-macOS-Universal.zip**](https://github.com/mtyas/OmniSplit/releases/latest/download/OmniSplit-macOS-Universal.zip) | VST3, CLAP, AudioUnit (`.component`), Standalone (`OmniSplit.app`) | Universal (Apple Silicon & Intel) |
+| **Linux** | [📥 **OmniSplit-Linux-x64.zip**](https://github.com/mtyas/OmniSplit/releases/latest/download/OmniSplit-Linux-x64.zip) | VST3, CLAP, Standalone | x86_64 |
 
 ---
 
