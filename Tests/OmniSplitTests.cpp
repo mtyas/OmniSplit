@@ -1,6 +1,7 @@
 #include <juce_core/juce_core.h>
 #include <juce_audio_basics/juce_audio_basics.h>
 #include "ABCompareTest.h"
+#include "UndoTest.h"
 #include "PresetBoxTest.h"
 #include "../Source/Parameters/SavedState.h"
 #include "../Source/DSP/TransientExtractor.h"
@@ -1397,6 +1398,9 @@ int main()
         if (testABCompare<TransientSplitProcessor>("Record") != 0) // a project never opens in the middle of a recording
             throw std::runtime_error("A/B compare");
         std::cout << "[PASS] Compare A and B" << std::endl;
+        if (testUndoStraightAfterChange<TransientSplitProcessor>() != 0)
+            throw std::runtime_error("Undo straight after a change");
+        std::cout << "[PASS] Undo takes back the change just made" << std::endl;
         testPresetBox([](bool ok, const char* what) { if (! ok) throw std::runtime_error(what); });
         std::cout << "[PASS] Preset search and favourites" << std::endl;
 
