@@ -1079,6 +1079,54 @@ void testHighQualityDistortion()
     std::cout << "PASSED!" << std::endl;
 }
 
+void testDistortionsLeaveNoOffset()
+{
+    std::cout << "[TEST] No distortion adds a constant offset, playing or silent... ";
+    for (const bool hq : { false, true })
+        for (const auto type : { EffectType::DistortionHardClip, EffectType::DistortionTube, EffectType::DistortionWavefolder,
+                                 EffectType::FuzzGermanium, EffectType::FuzzOctave, EffectType::Overdrive })
+        {
+            juce::Random random(static_cast<int>(type));
+            for (int setting = 0; setting < 12; ++setting)
+            {
+                std::array<float, 5> p {};
+                for (int i = 0; i < 5; ++i)
+                    p[static_cast<size_t>(i)] = setting == 0 ? EffectSlot::getParamInfoForType(type, i).defaultVal
+                                              : setting < 6  ? random.nextFloat() : (random.nextBool() ? 1.0f : 0.0f);
+                EffectSlot slot;
+                slot.prepare(48000.0, 480);
+                slot.setHighQuality(hq);
+                slot.setType(type);
+                slot.setParameters(p[0], p[1], p[2], p[3], p[4], 1.0f);
+
+                std::array<float, 480> left {}, right {};
+                float silentPeak = 0.0f;
+                for (int b = 0; b < 10; ++b) // from the very first sample: no thump either
+                {
+                    left.fill(0.0f);
+                    right.fill(0.0f);
+                    slot.process(left.data(), right.data(), 480);
+                    for (float v : left)
+                        silentPeak = std::max(silentPeak, std::abs(v));
+                }
+                double sum = 0.0;
+                for (int b = 0; b < 200; ++b) // 200 Hz: two whole periods in a block
+                {
+                    for (int i = 0; i < 480; ++i)
+                        left[static_cast<size_t>(i)] = right[static_cast<size_t>(i)] = 0.5f * static_cast<float>(std::sin(6.283185307 * 200.0 * i / 48000.0));
+                    slot.process(left.data(), right.data(), 480);
+                    if (b >= 100)
+                        for (float v : left)
+                            sum += v;
+                }
+                if (silentPeak > 0.0001f || std::abs(sum / 48000.0) > 0.002)
+                    throw std::runtime_error((EffectSlot::getEffectName(type) + " leaves an offset: silent " + juce::String(silentPeak, 5)
+                                              + ", playing " + juce::String(sum / 48000.0, 5)).toStdString());
+            }
+        }
+    std::cout << "PASSED" << std::endl;
+}
+
 void testSidechainSplitting()
 {
     std::cout << "Testing splitting from the sidechain... ";
@@ -1342,6 +1390,7 @@ int main()
         testXYMotionLoop();
         testOldProjectsKeepTheirRouting();
         testHighQualityDistortion();
+        testDistortionsLeaveNoOffset();
         testSidechainSplitting();
         testHighQualityHarmonicSplit();
         testFactoryPresetsAndEditor();
