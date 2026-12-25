@@ -66,7 +66,7 @@ OmniContent::OmniContent(TransientSplitProcessor& p)
 
     undoButton.setTooltip("Undo (Ctrl or Cmd + Z)");
     redoButton.setTooltip("Redo (Ctrl or Cmd + Shift + Z)");
-    undoButton.onClick = [this] { processor.getUndoManager().undo(); };
+    undoButton.onClick = [this] { processor.undoLastChange(); };
     redoButton.onClick = [this] { processor.getUndoManager().redo(); };
     previousButton.setTooltip("Previous preset");
     nextButton.setTooltip("Next preset");
@@ -372,7 +372,7 @@ bool TransientSplitEditor::keyPressed(const juce::KeyPress& key)
         return false;
     auto& undo = processor.getUndoManager();
     if (key.getKeyCode() == 'Z')
-        return key.getModifiers().isShiftDown() ? (undo.redo(), true) : (undo.undo(), true);
+        return key.getModifiers().isShiftDown() ? (undo.redo(), true) : (processor.undoLastChange(), true);
     if (key.getKeyCode() == 'Y')
         return (undo.redo(), true);
     return false;
