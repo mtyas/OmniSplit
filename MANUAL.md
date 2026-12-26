@@ -51,7 +51,7 @@ Each of these **16 discrete audio streams** can be routed into an **8-slot modul
 
 **Five numbered pages** follow the path of the sound: **1 Split** takes it apart, **2 Effects** holds the eight slots, **3 Routing** shows the same slots as a patch bay, **4 Modulators** holds everything that moves by itself, and **5 Mod matrix** lists the connections between modulators and knobs.
 
-**The top bar** is the same on every page: presets, Undo, Redo and A B on the left, Listen, Match and Difference in the middle, then the input and output levels, Attack / Body, Dry / Wet, Output, the output routing, the limiter and HQ.
+**The top bar** is the same on every page: presets, Undo, Redo and A B on the left, Listen, Match and Difference in the middle, then the input and output levels, Dry / Wet, Output, the output routing, the limiter and HQ.
 
 **The MODULATION strip** at the bottom is also on every page. Drag a source onto a knob to connect them, click a source to open its settings, and right-click it to see what it moves.
 
@@ -114,6 +114,7 @@ Separates percussive attack onsets from sustain body energy using dual fast/slow
 - **Release (ms)**: Sustain tracking recovery time ($10.0 \dots 500.0\text{ ms}$).
 - **Sensitivity**: How easily a rise in level counts as a hit ($0 \dots 100\%$).
 - **Threshold (dB)**: Sounds quieter than this are always Body ($-60.0 \dots 0.0\text{ dB}$).
+- **Attack / Body**: Turns the Attack or the Body down with one knob. In the middle both are at their full level. (In version 1.1 this knob was in the top bar.)
 - **Lookahead**: Lets the splitter react before a hit arrives ($0 \dots 10\text{ ms}$). Your DAW compensates for the delay.
 - **Attack Stream / Body Stream**: Level ($-60 \dots +6\text{ dB}$), pan, solo and mute for each stream.
 - **Sidechain**: The splitter follows the plugin's sidechain input instead of the sound itself, so a kick on another track can decide what counts as attack in a pad. Send the track to OmniSplit's sidechain input in your DAW. The Dynamic Amplitude Splitter follows it too. Without a signal connected it has no effect.
@@ -294,8 +295,9 @@ OmniSplit features **4 independent stereo output buses**:
 - **Bus 3 (Aux 5+6)**: Multi-channel stem 2.
 - **Bus 4 (Aux 7+8)**: Multi-channel stem 3 / FX return.
 
+When several slots end on the same bus, OmniSplit lowers it to keep headroom: by 3 dB for two slots, by 6 dB for four. **Output** makes up for it, and the factory presets already do.
+
 **Output controls** (top right):
-- **Attack / Body**: Turns the Attack or the Body down.
 - **Dry / Wet**: How much you hear of the result, against the sound that came in.
 - **Output** and **LIMITER**: The level at the end. The limiter keeps it below 0 dB.
 - **IN / OUT**: The level before and after OmniSplit. Red means too loud; click to reset the numbers.
@@ -314,7 +316,10 @@ OmniSplit features **4 independent stereo output buses**:
 
 ## 8. Preset Management & Undo / Redo
 
-- **8 Curated Factory Presets**: Showcasing transient distortion, harmonic shimmering, M/S widening, spectral vocal splitting, and dynamic glitching.
+![The preset list](docs/images/omnisplit_presets.png)
+
+- **47 factory presets in ten categories**: Utility, Drums, Bass, Guitar, Keys, Synth, Vocals, Ambient, Glitch and Mix. They use all six splitters, and each is about as loud as the sound without OmniSplit, so you compare the sound and not the level.
+- **The preset list**: Click the preset name to open it. On the left, choose all presets, your favourites, the last ones you used, your own, or one category. The arrows beside the name and **Random** stay within that choice.
 - **Search and Favourites**: Click the preset name to open the list. Type to search in the names; click a star to mark a favourite, and **Favourites** to see only those. A click or the up and down keys load a preset while the list stays open, so you can try one after the other. Return, a double-click, Escape or a click outside close it.
 - **User Presets**: Save and load custom `.xml` presets in your Documents folder, under `mtyas/OmniSplit/Presets`, on every system. **Import** loads a preset file from anywhere else, and **Delete** removes one of your own.
 - **Full Undo / Redo**: Steps back and forward through your changes, also with Ctrl/Cmd + Z and Ctrl/Cmd + Shift + Z.
