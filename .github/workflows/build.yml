@@ -168,3 +168,10 @@ jobs:
         with:
           files: release-artifacts/**/*.zip
           generate_release_notes: true
+          body: |
+            - **47 presets in ten categories**, with a browser: favourites, last used, search, Random and your own categories.
+            - **The Transient page** shows the last three seconds of sound taken apart into Attack and Body. The Attack / Body knob is now there.
+            - Fixed: regular clicks in the tape, tape echo and shimmer.
+            - Undo straight after a change takes back that change.
+
+            The eight original presets now load at matched levels.

@@ -38,11 +38,12 @@ Route each decomposed stream through an **8-slot modular effects rack** featurin
   <img src="docs/images/omnisplit_full.png" alt="OmniSplit Multi-Domain Interface" width="100%">
 </p>
 
-*Page 1, the Transient split: the last three seconds of sound taken apart into Attack and Body. The ring on Release and the dots beside the knobs show that an LFO and a follower are moving them.*
+*Page 1, the Transient split: the last three seconds of sound taken apart into Attack and Body. The ring and the dot on Release show that an LFO is moving it.*
 
 ### 🖱️ How the window works
 
 - **Five numbered pages**: `1 Split`, `2 Effects`, `3 Routing`, `4 Modulators` and `5 Mod matrix`, in the order the sound takes. Presets, Listen, the level meters and the output controls stay at the top of every page.
+- **47 presets in ten categories**: click the preset name for the list, with search, favourites, the last ones used and a random pick.
 - **Edit in the pictures**: drag the threshold line, the filter dots, the compressor curve, the reverb tail or the LFO wave. The knobs follow, and the picture shows what you will hear.
 - **Modulate by dragging**: pull a source from the strip at the bottom onto any knob that can be modulated. A ring and a dot on the knob show the movement.
 - **Every knob**: hold Shift for fine steps, double-click to reset, click the value to type one ("2k", "-6 dB", "1/8"), right-click for the rest.

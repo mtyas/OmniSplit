@@ -14,6 +14,7 @@
 #include "../Source/DSP/Modulation/ModEngine.h"
 #include "../Source/DSP/Effects/ReverbShimmerEffect.h"
 #include "../Source/DSP/Effects/DelayTapeEchoEffect.h"
+#include "../Source/DSP/Effects/TapeEffect.h"
 #include "../Source/DSP/Effects/DelayStereoEffect.h"
 #include "../Source/DSP/Effects/DelayPingPongEffect.h"
 #include "../Source/Parameters/ParameterIDs.h"
@@ -585,11 +586,18 @@ void testFactoryPresetsIntegrity()
     assert(!presets.empty());
     assert(presets.size() >= 8);
 
+    std::map<juce::String, int> categories;
+    juce::StringArray names;
     for (const auto& p : presets)
     {
         assert(p.name.isNotEmpty());
         assert(p.category.isNotEmpty());
+        assert(!names.contains(p.name)); // projects remember a preset by its name
+        names.add(p.name);
+        ++categories[p.category];
     }
+    for (const auto& [category, count] : categories)
+        assert(count >= 3);
 
     std::cout << "PASSED! (Found " << presets.size() << " presets)" << std::endl;
 }
@@ -1293,6 +1301,43 @@ void testHighQualityHarmonicSplit()
     std::cout << "PASSED!" << std::endl;
 }
 
+/** The slow movement of the tapes and the shimmer never jumps: what is left of a steady tone once everything smooth is taken away */
+void testWobbleWithoutClicks()
+{
+    const auto roughest = [](auto& effect)
+    {
+        double worst = 0.0, last[4] = {};
+        std::vector<float> l(256), r(256);
+        for (int b = 0; b < 1200; ++b) // 6.4 seconds
+        {
+            for (int i = 0; i < 256; ++i)
+                l[(size_t) i] = r[(size_t) i] = 0.2f * (float) std::sin(2.0 * 3.141592653589793 * 220.0 * (b * 256 + i) / 48000.0);
+            effect.process(l.data(), r.data(), 256);
+            for (int i = 0; i < 256; ++i)
+            {
+                const double x = r[(size_t) i];
+                if (b > 280) // the start of the tone has died away
+                    worst = std::max(worst, std::abs(x - 4 * last[0] + 6 * last[1] - 4 * last[2] + last[3]));
+                last[3] = last[2]; last[2] = last[1]; last[1] = last[0]; last[0] = x;
+            }
+        }
+        return worst;
+    };
+    TapeEffect tape;
+    tape.prepare(48000.0, 256);
+    tape.setParameters(0.3f, 1.0f, 1.0f, 0.5f, 0.0f, 1.0f);
+    DelayTapeEchoEffect echo;
+    echo.prepare(48000.0, 256);
+    echo.setParameters(0.2f, 0.0f, 1.0f, 1.0f, 0.0f, 1.0f);
+    ReverbShimmerEffect shimmer;
+    shimmer.prepare(48000.0, 256);
+    shimmer.setParameters(0.3f, 0.5f, 0.0f, 0.5f, 0.0f, 1.0f);
+    const double a = roughest(tape), b = roughest(echo), c = roughest(shimmer);
+    std::cout << "[TEST] Wobble without clicks: tape " << a << ", echo " << b << ", shimmer " << c << std::endl;
+    if (a > 6.0e-4 || b > 6.0e-4 || c > 6.0e-4)
+        throw std::runtime_error("an effect clicks at each turn of its wobble");
+}
+
 /** Every factory preset makes a sound, keeps its values when the window opens or is open, and every page can be drawn */
 void testFactoryPresetsAndEditor()
 {
@@ -1346,7 +1391,23 @@ void testFactoryPresetsAndEditor()
                 assert(editor->createComponentSnapshot(editor->getLocalBounds()).isValid());
             }
     }
-    assert(tested == 8);
+    assert(tested == static_cast<int>(FactoryPresets::getPresets().size()));
+
+    // Every setting in a preset belongs to a parameter
+    const juce::StringArray named { "splitAttack", "splitRelease", "splitSensitivity", "splitThreshold", "splitMode", "transientGain", "sustainGain", "masterBalance", "masterDryWet", "masterGain", "masterLimiter" };
+    for (const auto& preset : FactoryPresets::getPresets())
+        for (const auto& [id, value] : preset.paramValues)
+        {
+            auto* parameter = plugin.getAPVTS().getParameter(id);
+            assert(parameter != nullptr || named.contains(id));
+            assert(parameter == nullptr || parameter->getNormalisableRange().getRange().expanded(0.001f).contains(value));
+        }
+
+    // Projects from before the numbers went still show which preset they use
+    plugin.getAPVTS().state.setProperty("presetName", "02 Punchy Drums", nullptr);
+    assert(presets.getCurrentPresetName() == "Punchy Drums");
+    plugin.getAPVTS().state.setProperty("presetName", "02 My Own", nullptr);
+    assert(presets.getCurrentPresetName() == "02 My Own");
 
     // The size of the window is part of the project
     plugin.editorWidth = 1584;
@@ -1394,6 +1455,7 @@ int main()
         testDistortionsLeaveNoOffset();
         testSidechainSplitting();
         testHighQualityHarmonicSplit();
+        testWobbleWithoutClicks();
         testFactoryPresetsAndEditor();
         if (testABCompare<TransientSplitProcessor>("Record") != 0) // a project never opens in the middle of a recording
             throw std::runtime_error("A/B compare");
