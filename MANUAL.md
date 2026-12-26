@@ -1,6 +1,6 @@
 # 📖 OmniSplit User Manual & Technical Reference
 ### Multi-Domain Modular Audio Processing & Spectral Splitting Suite
-#### Developed by **mtyas** | Version 1.1.1
+#### Developed by **mtyas** | Version 1.2.0
 
 ---
 
